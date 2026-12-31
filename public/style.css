@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@400;600&display=swap');
+:root { --ink: #1f231e; --muted: #5d625a; --line: #e3e4de; --panel: #f0f0ea; --green: #1a6b42; --ok: #cdebd5; --warn: #ffe28a; --bad: #9b2c14; --badbg: #fbe9e5; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 15px/1.5 Inter, system-ui, sans-serif; color: var(--ink); background: #fff; }
+main { display: grid; grid-template-columns: minmax(300px, 2fr) 3fr; min-height: 100vh; }
+section { padding: 2rem clamp(1.25rem, 3vw, 2.5rem); }
+.request { background: var(--panel); display: flex; flex-direction: column; }
+h1 { font-size: 1.35rem; margin: 0 0 2rem; letter-spacing: -.02em; }
+h2 { font-size: 1.25rem; margin: 0; letter-spacing: -.01em; }
+#questions + button, ol { margin-top: .75rem; }
+#points + h2 { margin-top: 2.5rem; }
+label { font-weight: 700; }
+.hint, small { color: var(--muted); font-size: .8rem; }
+.hint { margin: .2rem 0 .9rem; }
+textarea, #marked { width: 100%; min-height: 15rem; padding: 1.25rem; border: 1px solid #d5d7ce; border-radius: 6px; background: #fff; font: inherit; font-size: 1.05rem; line-height: 2; resize: vertical; }
+#marked { white-space: pre-wrap; overflow-wrap: anywhere; }
+mark { padding: 3px 4px; border-radius: 3px; color: inherit; }
+.Confirmed { background: var(--ok); } .Unclear { background: var(--warn); } .Missing { background: var(--badbg); }
+.legend { display: flex; gap: .75rem; font-size: .75rem; }
+.Missing:is(mark) { border: 1px dashed var(--bad); }
+#go { margin-top: auto; width: 100%; }
+button { font: inherit; font-weight: 600; padding: .7rem 1.3rem; border: 1px solid var(--ink); border-radius: 5px; background: var(--ink); color: #fff; cursor: pointer; }
+button:hover { filter: brightness(1.15); }
+#copyQ { background: var(--green); border-color: var(--green); margin-right: .5rem; }
+#copyB { background: #fff; color: var(--ink); }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+#error { color: var(--bad); }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+#ready { padding: .55rem 1.1rem; border-radius: 4px; font-size: .85rem; }
+#ready.Missing { color: var(--bad); }
+.point { display: grid; grid-template-columns: 9.5rem 7.5rem 1fr; gap: .3rem .75rem; padding: .75rem 0; border-bottom: 1px solid var(--line); align-items: center; }
+.point a { color: var(--ink); }
+.point > span, .point > a { color: var(--muted); font-size: .85rem; }
+.point small { grid-column: 3; }
+.point small:empty { display: none; }
+input, select { font: inherit; width: 100%; padding: .35rem .5rem; border: 1px solid transparent; border-radius: 3px; }
+select { font-size: .75rem; border-radius: 99px; cursor: pointer; }
+.Confirmed + input { background: var(--ok); }
+.Unclear + input { background: #fff3c4; }
+.point input:placeholder-shown { background: #fff; border: 1px dashed var(--bad); }
+input::placeholder { color: var(--bad); }
+ol { padding-left: 1.5rem; }
+#questions input { border-bottom-color: var(--line); margin-bottom: .2rem; }
+#questions input:hover { border-color: #c9cbc2; }
+#copied { margin-left: .75rem; color: var(--green); }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } .point { grid-template-columns: 1fr 7.5rem; } .point input, .point small { grid-column: 1 / -1; } }
+
+/* Homepage theme */
+:root { --ink: #173d2d; --muted: #4d6b5c; --line: #eadfd2; --green: #24724f; --ok: #bfe8cf; --warn: #ffe58f; }
+body { font-family: 'Work Sans', system-ui, sans-serif; background: #fdf6ee; }
+h1, h2 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; }
+h2 { font-size: 1.9rem; }
+.request { background: repeating-linear-gradient(90deg, #24724f 0 28px, #2b7d59 28px 56px); color: #fdf6ee; }
+.request h1 { font-size: 2.2rem; }
+.request h1 a { color: #f7c6d5; text-decoration: none; }
+.request .hint { color: #fdf6ee; }
+textarea, #marked { color: #173d2d; border: 0; border-radius: 16px; }
+.legend mark { color: #173d2d; }
+button { border-radius: 99px; }
+#go { background: #f7c6d5; border-color: #f7c6d5; color: #173d2d; }
+#error { color: #fff; }
+#error:not(:empty) { background: #9b2c14; padding: .5rem .75rem; border-radius: 8px; }
+#result header { border-color: var(--ink); }
+#ready { border-radius: 99px; }

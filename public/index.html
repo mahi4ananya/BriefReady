@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="request">
+    <h1><a href="/">BriefReady</a></h1>
+    <label for="text">What the client sent</label>
+    <p class="hint">Don’t paste confidential details without permission.</p>
+    <textarea id="text" maxlength="5000">Hi! Can you build a modern website for my bakery quickly? People should be able to see the menu.</textarea>
+    <div id="marked" hidden></div>
+    <p class="legend"><mark class="Confirmed">Confirmed</mark><mark class="Unclear">Unclear</mark><mark class="Missing">Missing</mark></p>
+    <p id="error" role="alert"></p>
+    <button id="go">Review request</button>
+  </section>
+  <section id="result" hidden>
+    <header><h2>Draft brief</h2><strong id="ready" aria-live="polite"></strong></header>
+    <p class="hint">A rule-based draft. Check every label before you send it.</p>
+    <div id="points"></div>
+    <h2>Questions for the client</h2>
+    <ol id="questions"></ol>
+    <button id="copyQ">Copy questions</button>
+    <button id="copyB">Copy brief</button>
+    <span id="copied" role="status"></span>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

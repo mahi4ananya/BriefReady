@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady: know the scope before you build</title>
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<div class="top">
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#how">How it works</a>
+    <strong>BriefReady<small>by CounterCtrl</small></strong>
+    <a href="#why">Why it helps</a>
+    <a href="/index.html">Open app</a>
+  </nav>
+  <section class="hero" id="home">
+    <div class="devices" aria-hidden="true">
+      <div class="laptop">
+        <div class="screen">
+          <b>Draft brief</b>
+          <p><mark class="ok">Website for a bakery</mark></p>
+          <p><mark class="vague">“modern”</mark></p>
+          <p><mark class="vague">“quickly”</mark></p>
+          <p class="open">Pages: to be confirmed</p>
+        </div>
+      </div>
+      <div class="phone"><b>Ask your client</b><p>What date must it be live?</p><p>Which pages do you need?</p></div>
+      <span class="flower one">✿</span><span class="flower two">✿</span>
+    </div>
+    <div>
+      <h1>Your brief. Clear before you build.</h1>
+      <p>No more guessing, surprise changes or last-minute features. Paste a client’s request and see what to ask first.</p>
+      <a class="button" href="/index.html">Review a request</a>
+    </div>
+  </section>
+</div>
+<main>
+  <section class="familiar" id="why">
+    <h2>If this sounds familiar, <em>BriefReady is for you</em></h2>
+    <div>
+      <p class="swap">“Make it modern,” the client said, and you still don’t know what that means.</p>
+      <p class="swap">You’ve nearly finished building, and now they ask for logins and payments.</p>
+    </div>
+  </section>
+  <section id="how">
+    <div class="band" aria-label="How it works"><div aria-hidden="true">How it works ✿ How it works ✿ How it works ✿ How it works ✿ How it works ✿ How it works ✿ </div></div>
+    <ol class="cards">
+      <li class="reveal"><h3>Paste it</h3><p>Copy the client’s message from a chat or email.</p></li>
+      <li class="reveal"><h3>Check it</h3><p>See what’s confirmed, unclear and missing.</p></li>
+      <li class="reveal"><h3>Ask it</h3><p>Send the open questions before you build.</p></li>
+    </ol>
+  </section>
+  <section class="cta">
+    <h2>Ready to start?</h2>
+    <p>Find out before you write the first line of code.</p>
+    <a class="button" href="/index.html">Review a request</a>
+  </section>
+</main>
+<footer>Your text is not stored by the app.</footer>
+<script>
+document.documentElement.classList.add('js');
+const seen = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) e.target.classList.add('in');
+}), { threshold: 0.3 });
+document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
+
+// Each pair floats up and fades out, then the next pair rises in.
+const pairs = [
+  [...document.querySelectorAll('.swap')].map(p => p.textContent),
+  ['The photos arrive three weeks late, and none of them fit your layout.',
+   '“I need it quickly,” they said. Quickly meant by Friday.'],
+  ['You built it for laptops. All their customers use phones.',
+   '“Just a simple site” somehow became twelve pages.'],
+];
+const lines = document.querySelectorAll('.swap');
+let pair = 0;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setInterval(() => {
+    lines.forEach(line => line.classList.add('out'));
+    setTimeout(() => {
+      pair = (pair + 1) % pairs.length;
+      lines.forEach((line, i) => {
+        line.textContent = pairs[pair][i];
+        line.classList.replace('out', 'below');
+        line.offsetHeight; // apply the start position before animating
+        line.classList.remove('below');
+      });
+    }, 700);
+  }, 4000);
+}
+</script>
+</body>
+</html>
